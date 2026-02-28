@@ -1,0 +1,34 @@
+{
+  "agent_name": "Deadline Reminder Agent",
+  "agent_id": "69a2e75a67fffbc37f76507b",
+  "description": "Checks upcoming task deadlines daily and sends personalized reminder emails via Gmail with task details and urgency level",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "reminder_sent": "boolean",
+    "recipient_email": "string",
+    "tasks_included": {
+      "overdue": "number",
+      "due_today": "number",
+      "due_tomorrow": "number",
+      "due_this_week": "number",
+      "total": "number"
+    },
+    "email_subject": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "reminder_sent": false,
+    "recipient_email": "sample string",
+    "tasks_included": {
+      "overdue": 0,
+      "due_today": 0,
+      "due_tomorrow": 0,
+      "due_this_week": 0,
+      "total": 0
+    },
+    "email_subject": "sample string",
+    "message": "sample string"
+  }
+}

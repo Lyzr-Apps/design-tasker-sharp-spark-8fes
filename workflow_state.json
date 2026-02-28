@@ -1,0 +1,37 @@
+{
+  "workflow_name": "DesignFlow Smart Task Manager",
+  "status": "created",
+  "created_at": "2026-02-28T13:02:23Z",
+  "agent_ids": {
+    "notion_task_collector": "69a2e731db590d7e1ae9c8e0",
+    "gmail_task_collector": "69a2e73167fffbc37f765079",
+    "task_prioritizer": "69a2e716db590d7e1ae9c8de",
+    "task_orchestrator_manager": "69a2e747db590d7e1ae9c8e2",
+    "deadline_reminder": "69a2e75a67fffbc37f76507b"
+  },
+  "manager_agent_id": "69a2e747db590d7e1ae9c8e2",
+  "sub_agent_ids": [
+    "69a2e731db590d7e1ae9c8e0",
+    "69a2e73167fffbc37f765079",
+    "69a2e716db590d7e1ae9c8de"
+  ],
+  "independent_agent_ids": [
+    "69a2e75a67fffbc37f76507b"
+  ],
+  "schedules": [
+    {
+      "schedule_id": "69a2e75f25d4d77f732f36c6",
+      "agent_id": "69a2e75a67fffbc37f76507b",
+      "agent_name": "Deadline Reminder Agent",
+      "cron_expression": "0 9 * * *",
+      "timezone": "America/New_York",
+      "message": "Check all tracked design tasks for upcoming deadlines. Look for tasks due today, tomorrow, and this week. Send a reminder email to the configured recipient with task summaries organized by urgency.",
+      "is_active": false,
+      "next_run_time": null
+    }
+  ],
+  "tools_used": {
+    "notion": ["NOTION_QUERY_DATABASE", "NOTION_FETCH_DATABASE", "NOTION_FETCH_DATA", "NOTION_SEARCH_NOTION_PAGE"],
+    "gmail": ["GMAIL_FETCH_EMAILS", "GMAIL_SEND_EMAIL"]
+  }
+}

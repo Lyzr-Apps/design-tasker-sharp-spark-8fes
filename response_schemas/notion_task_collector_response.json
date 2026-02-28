@@ -1,0 +1,38 @@
+{
+  "agent_name": "Notion Task Collector",
+  "agent_id": "69a2e731db590d7e1ae9c8e0",
+  "description": "Fetches design tasks, project pages, and status from Notion databases and pages",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "tasks": [
+      {
+        "title": "string",
+        "deadline": "string",
+        "status": "string",
+        "project": "string",
+        "description": "string",
+        "source_url": "string",
+        "priority": "string"
+      }
+    ],
+    "total_count": "number",
+    "message": "string"
+  },
+  "example_response": {
+    "tasks": [
+      {
+        "title": "Homepage Redesign Mockup",
+        "deadline": "2026-03-05",
+        "status": "In Progress",
+        "project": "Website Redesign",
+        "description": "Create high-fidelity mockup for the new homepage layout",
+        "source_url": "https://notion.so/page-id",
+        "priority": "High"
+      }
+    ],
+    "total_count": 1,
+    "message": "Successfully fetched 1 task from Notion"
+  }
+}

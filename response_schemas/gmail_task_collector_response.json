@@ -1,0 +1,38 @@
+{
+  "agent_name": "Gmail Task Collector",
+  "agent_id": "69a2e73167fffbc37f765079",
+  "description": "Scans Gmail for emails containing design requests, action items, and task-related information",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "tasks": [
+      {
+        "title": "string",
+        "deadline": "string",
+        "sender": "string",
+        "urgency": "string",
+        "description": "string",
+        "email_subject": "string",
+        "source": "string"
+      }
+    ],
+    "total_count": "number",
+    "message": "string"
+  },
+  "example_response": {
+    "tasks": [
+      {
+        "title": "Design review for mobile checkout flow",
+        "deadline": "2026-03-03",
+        "sender": "pm@company.com",
+        "urgency": "High",
+        "description": "Review and provide feedback on the mobile checkout flow wireframes",
+        "email_subject": "Urgent: Design Review Needed - Mobile Checkout",
+        "source": "Gmail"
+      }
+    ],
+    "total_count": 1,
+    "message": "Successfully extracted 1 task from Gmail"
+  }
+}

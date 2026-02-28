@@ -1,0 +1,160 @@
+{
+  "workflow_name": "DesignFlow Smart Task Manager",
+  "description": "A smart task management system for product designers that collects tasks from Notion and Gmail, prioritizes them intelligently, and sends daily deadline reminders.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Task Orchestrator Manager",
+      "nodeCategory": "agent",
+      "agent_id": "69a2e747db590d7e1ae9c8e2",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "notion_collector",
+      "type": "Agent",
+      "label": "Notion Task Collector",
+      "nodeCategory": "agent",
+      "agent_id": "69a2e731db590d7e1ae9c8e0",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "gmail_collector",
+      "type": "Agent",
+      "label": "Gmail Task Collector",
+      "nodeCategory": "agent",
+      "agent_id": "69a2e73167fffbc37f765079",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "task_prioritizer",
+      "type": "Agent",
+      "label": "Task Prioritizer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a2e716db590d7e1ae9c8de",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    {
+      "id": "deadline_reminder",
+      "type": "Agent",
+      "label": "Deadline Reminder Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a2e75a67fffbc37f76507b",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "schedule": {
+        "schedule_id": "69a2e75f25d4d77f732f36c6",
+        "cron_expression": "0 9 * * *",
+        "timezone": "America/New_York",
+        "is_active": false
+      }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "notion_collector" },
+    { "source": "manager_agent", "target": "gmail_collector" },
+    { "source": "manager_agent", "target": "task_prioritizer" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "input_node", "target": "deadline_reminder" }
+  ],
+  "agents": [
+    {
+      "name": "Notion Task Collector",
+      "agent_id": "69a2e731db590d7e1ae9c8e0",
+      "type": "sub-agent",
+      "description": "Fetches design tasks, project pages, and status from Notion databases and pages",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["NOTION_QUERY_DATABASE", "NOTION_FETCH_DATABASE", "NOTION_FETCH_DATA", "NOTION_SEARCH_NOTION_PAGE"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "name": "Gmail Task Collector",
+      "agent_id": "69a2e73167fffbc37f765079",
+      "type": "sub-agent",
+      "description": "Scans Gmail for emails containing design requests, action items, and task-related information",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_FETCH_EMAILS"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "name": "Task Prioritizer Agent",
+      "agent_id": "69a2e716db590d7e1ae9c8de",
+      "type": "sub-agent",
+      "description": "Analyzes all collected tasks and assigns priority scores (Critical/High/Medium/Low)",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "name": "Task Orchestrator Manager",
+      "agent_id": "69a2e747db590d7e1ae9c8e2",
+      "type": "manager",
+      "description": "Coordinates task collection from Notion and Gmail, passes results to prioritizer, and aggregates final prioritized task list",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        "69a2e731db590d7e1ae9c8e0",
+        "69a2e73167fffbc37f765079",
+        "69a2e716db590d7e1ae9c8de"
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "name": "Deadline Reminder Agent",
+      "agent_id": "69a2e75a67fffbc37f76507b",
+      "type": "independent",
+      "description": "Checks upcoming task deadlines daily and sends personalized reminder emails via Gmail",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL", "GMAIL_FETCH_EMAILS"],
+      "schedule": {
+        "schedule_id": "69a2e75f25d4d77f732f36c6",
+        "cron_expression": "0 9 * * *",
+        "timezone": "America/New_York",
+        "is_active": false
+      },
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ]
+}

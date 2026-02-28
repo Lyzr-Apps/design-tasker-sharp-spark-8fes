@@ -1,0 +1,68 @@
+{
+  "agent_name": "Task Orchestrator Manager",
+  "agent_id": "69a2e747db590d7e1ae9c8e2",
+  "description": "Coordinates task collection from Notion and Gmail, passes results to prioritizer, and aggregates final prioritized task list for display",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "prioritized_tasks": [
+      {
+        "title": "string",
+        "deadline": "string",
+        "status": "string",
+        "project": "string",
+        "description": "string",
+        "source": "string",
+        "source_url": "string",
+        "priority": "string",
+        "priority_reason": "string"
+      }
+    ],
+    "summary": {
+      "total_tasks": "number",
+      "critical_count": "number",
+      "high_count": "number",
+      "medium_count": "number",
+      "low_count": "number",
+      "overdue_count": "number",
+      "due_today_count": "number"
+    },
+    "sync_status": {
+      "notion_status": "string",
+      "gmail_status": "string",
+      "prioritization_status": "string"
+    },
+    "message": "string"
+  },
+  "example_response": {
+    "prioritized_tasks": [
+      {
+        "title": "sample string",
+        "deadline": "sample string",
+        "status": "sample string",
+        "project": "sample string",
+        "description": "sample string",
+        "source": "sample string",
+        "source_url": "sample string",
+        "priority": "sample string",
+        "priority_reason": "sample string"
+      }
+    ],
+    "summary": {
+      "total_tasks": 0,
+      "critical_count": 0,
+      "high_count": 0,
+      "medium_count": 0,
+      "low_count": 0,
+      "overdue_count": 0,
+      "due_today_count": 0
+    },
+    "sync_status": {
+      "notion_status": "sample string",
+      "gmail_status": "sample string",
+      "prioritization_status": "sample string"
+    },
+    "message": "sample string"
+  }
+}

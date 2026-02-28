@@ -1,0 +1,58 @@
+{
+  "agent_name": "Task Prioritizer Agent",
+  "agent_id": "69a2e716db590d7e1ae9c8de",
+  "description": "Analyzes all collected tasks and assigns priority scores (Critical/High/Medium/Low)",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "prioritized_tasks": [
+      {
+        "title": "string",
+        "deadline": "string",
+        "status": "string",
+        "project": "string",
+        "description": "string",
+        "source": "string",
+        "source_url": "string",
+        "priority": "string",
+        "priority_reason": "string"
+      }
+    ],
+    "summary": {
+      "total_tasks": "number",
+      "critical_count": "number",
+      "high_count": "number",
+      "medium_count": "number",
+      "low_count": "number",
+      "overdue_count": "number",
+      "due_today_count": "number"
+    },
+    "message": "string"
+  },
+  "example_response": {
+    "prioritized_tasks": [
+      {
+        "title": "Homepage Redesign Mockup",
+        "deadline": "2026-03-01",
+        "status": "In Progress",
+        "project": "Website Redesign",
+        "description": "Create high-fidelity mockup for the new homepage layout",
+        "source": "Notion",
+        "source_url": "https://notion.so/page-id",
+        "priority": "Critical",
+        "priority_reason": "Deadline is tomorrow and task is still in progress"
+      }
+    ],
+    "summary": {
+      "total_tasks": 1,
+      "critical_count": 1,
+      "high_count": 0,
+      "medium_count": 0,
+      "low_count": 0,
+      "overdue_count": 0,
+      "due_today_count": 0
+    },
+    "message": "Prioritized 1 task. 1 critical task requires immediate attention."
+  }
+}
